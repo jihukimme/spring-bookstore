@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입 - 온라인 서점</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="text-center">회원가입</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="registerForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="userId" class="form-label">아이디 <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" id="userId" name="userId" required>
+                                            <button type="button" class="btn btn-outline-secondary" id="checkUserIdBtn">중복확인</button>
+                                        </div>
+                                        <div class="form-text">4-20자의 영문, 숫자만 사용 가능합니다.</div>
+                                        <div id="userIdMessage" class="form-text"></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">이름 <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="name" name="name" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="password" class="form-label">비밀번호 <span class="text-danger">*</span></label>
+                                        <input type="password" class="form-control" id="password" name="password" required>
+                                        <div class="form-text">8자 이상, 영문/숫자/특수문자 조합</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="confirmPassword" class="form-label">비밀번호 확인 <span class="text-danger">*</span></label>
+                                        <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required>
+                                        <div id="passwordMessage" class="form-text"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">이메일 <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <input type="email" class="form-control" id="email" name="email" required>
+                                            <button type="button" class="btn btn-outline-secondary" id="checkEmailBtn">중복확인</button>
+                                        </div>
+                                        <div id="emailMessage" class="form-text"></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="phone" class="form-label">전화번호</label>
+                                        <input type="tel" class="form-control" id="phone" name="phone" placeholder="010-1234-5678">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label for="address" class="form-label">주소</label>
+                                        <input type="text" class="form-control" id="address" name="address" placeholder="주소를 입력하세요">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                                <label class="form-check-label" for="agreeTerms">
+                                    <a href="#" onclick="alert('서비스 이용약관 내용')">서비스 이용약관</a> 및 
+                                    <a href="#" onclick="alert('개인정보 처리방침 내용')">개인정보 처리방침</a>에 동의합니다. <span class="text-danger">*</span>
+                                </label>
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="agreeMarketing">
+                                <label class="form-check-label" for="agreeMarketing">
+                                    마케팅 정보 수신에 동의합니다. (선택)
+                                </label>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary" id="submitBtn" disabled>회원가입</button>
+                            </div>
+                        </form>
+                        
+                        <div class="text-center mt-3">
+                            <p>이미 계정이 있으신가요? <a th:href="@{/login}">로그인</a></p>
+                        </div>
+                        
+                        <div id="registerMessage" class="alert" style="display: none;"></div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-3">
+                    <a th:href="@{/}" class="btn btn-outline-secondary">메인으로 돌아가기</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/auth.js}"></script>
+    
+    <script>
+        let userIdChecked = false;
+        let emailChecked = false;
+        
+        // 아이디 중복 확인
+        document.getElementById('checkUserIdBtn').addEventListener('click', async function() {
+            const userId = document.getElementById('userId').value;
+            const messageDiv = document.getElementById('userIdMessage');
+            
+            if (!userId) {
+                messageDiv.className = 'form-text text-danger';
+                messageDiv.textContent = '아이디를 입력해주세요.';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/auth/check-userid/${userId}`);
+                const data = await response.json();
+                
+                if (data.isDuplicate) {
+                    messageDiv.className = 'form-text text-danger';
+                    messageDiv.textContent = '이미 사용 중인 아이디입니다.';
+                    userIdChecked = false;
+                } else {
+                    messageDiv.className = 'form-text text-success';
+                    messageDiv.textContent = '사용 가능한 아이디입니다.';
+                    userIdChecked = true;
+                }
+                
+                checkFormValid();
+            } catch (error) {
+                messageDiv.className = 'form-text text-danger';
+                messageDiv.textContent = '중복 확인 중 오류가 발생했습니다.';
+            }
+        });
+        
+        // 이메일 중복 확인
+        document.getElementById('checkEmailBtn').addEventListener('click', async function() {
+            const email = document.getElementById('email').value;
+            const messageDiv = document.getElementById('emailMessage');
+            
+            if (!email) {
+                messageDiv.className = 'form-text text-danger';
+                messageDiv.textContent = '이메일을 입력해주세요.';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/auth/check-email/${email}`);
+                const data = await response.json();
+                
+                if (data.isDuplicate) {
+                    messageDiv.className = 'form-text text-danger';
+                    messageDiv.textContent = '이미 사용 중인 이메일입니다.';
+                    emailChecked = false;
+                } else {
+                    messageDiv.className = 'form-text text-success';
+                    messageDiv.textContent = '사용 가능한 이메일입니다.';
+                    emailChecked = true;
+                }
+                
+                checkFormValid();
+            } catch (error) {
+                messageDiv.className = 'form-text text-danger';
+                messageDiv.textContent = '중복 확인 중 오류가 발생했습니다.';
+            }
+        });
+        
+        // 비밀번호 확인
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            const messageDiv = document.getElementById('passwordMessage');
+            
+            if (confirmPassword && password !== confirmPassword) {
+                messageDiv.className = 'form-text text-danger';
+                messageDiv.textContent = '비밀번호가 일치하지 않습니다.';
+            } else if (confirmPassword && password === confirmPassword) {
+                messageDiv.className = 'form-text text-success';
+                messageDiv.textContent = '비밀번호가 일치합니다.';
+            } else {
+                messageDiv.textContent = '';
+            }
+            
+            checkFormValid();
+        });
+        
+        // 폼 유효성 검사
+        function checkFormValid() {
+            const userId = document.getElementById('userId').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const email = document.getElementById('email').value;
+            const name = document.getElementById('name').value;
+            const agreeTerms = document.getElementById('agreeTerms').checked;
+            
+            const isValid = userId && password && confirmPassword && email && name && 
+                           agreeTerms && userIdChecked && emailChecked && 
+                           password === confirmPassword;
+            
+            document.getElementById('submitBtn').disabled = !isValid;
+        }
+        
+        // 회원가입 폼 제출
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            const messageDiv = document.getElementById('registerMessage');
+            
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    messageDiv.className = 'alert alert-success';
+                    messageDiv.textContent = '회원가입이 완료되었습니다. 로그인 페이지로 이동합니다.';
+                    messageDiv.style.display = 'block';
+                    
+                    setTimeout(() => {
+                        window.location.href = '/login';
+                    }, 2000);
+                } else {
+                    messageDiv.className = 'alert alert-danger';
+                    messageDiv.textContent = result.message || '회원가입에 실패했습니다.';
+                    messageDiv.style.display = 'block';
+                }
+            } catch (error) {
+                messageDiv.className = 'alert alert-danger';
+                messageDiv.textContent = '회원가입 중 오류가 발생했습니다.';
+                messageDiv.style.display = 'block';
+            }
+        });
+        
+        // 입력 필드 변경 시 유효성 검사
+        ['userId', 'password', 'confirmPassword', 'email', 'name', 'agreeTerms'].forEach(id => {
+            document.getElementById(id).addEventListener('input', checkFormValid);
+            document.getElementById(id).addEventListener('change', checkFormValid);
+        });
+    </script>
+</body>
+</html>
+
