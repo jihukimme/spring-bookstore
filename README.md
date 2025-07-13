@@ -45,7 +45,7 @@ Spring Boot + JPA + MySQL + Docker 기반의 온라인 서점 프로젝트입니
 
 - **Backend**: Spring Boot 3.x, Spring Data JPA, Spring Security
 - **Database**: MySQL 8.0 (Docker)
-- **Frontend**: Thymeleaf, Bootstrap 5, HTML/CSS/JavaScript *(예정)*
+- **Frontend**: Thymeleaf, Bootstrap 5, HTML/CSS/JavaScript
 - **Build Tool**: Gradle
 - **Java Version**: 17
 
@@ -167,7 +167,7 @@ public class BookDto {
 ## 🔐 보안
 
 - JWT 기반 인증 및 권한 관리
-- Spring Security 적용
+- Spring Security 적용 (예정)
 - 비밀번호 암호화 (BCrypt)
 - API 접근 제어 (인증/인가)
 
@@ -285,3 +285,4 @@ logging.level:
 - 이메일 알림 기능
 - 파일 업로드 기능
 - 검색 최적화 (Elasticsearch 등)
+- Spring Security 적용
