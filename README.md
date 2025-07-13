@@ -52,6 +52,7 @@ Spring Boot + JPA + MySQL + Docker 기반의 온라인 서점 프로젝트입니
 ## ⚙️ Docker 환경 구성
 
 `.env` 파일을 프로젝트 루트에 생성하고 아래 내용을 작성하세요:
+(편의를 위해 현재 `.env` 파일을 `.gitignore`에 명시하지 않았습니다)
 
 ```env
 MYSQL_ROOT_PASSWORD=root
@@ -269,6 +270,8 @@ logging.level:
 ```
 
 ## 📝 개발 상태
+
+완료된 항목 외에는 이후에 추가로 구현할 예정입니다.
 
 ### 완료된 항목
 - ✅ 프로젝트 구조 및 설정
