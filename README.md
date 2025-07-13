@@ -105,6 +105,42 @@ bookstore/
 - User, Book, Cart, CartItem
 - Order, OrderItem, Review, Category, BaseEntity
 
+## 📦 DTO 설계 방식
+
+본 프로젝트의 DTO 클래스는 각 기능(도서, 주문, 사용자 등) 단위로 `Dto` 클래스를 분리하고, 그 내부에 요청(Request), 응답(Response), 검색(SearchRequest), 수정(UpdateRequest) 등을 위한 **inner class** 형태로 정의했습니다.
+
+### ✅ Inner Class 형태 선택 이유
+
+- **도메인 중심 구조**: `Book`, `User`, `Order` 등 도메인별로 관련된 DTO를 하나의 파일에 묶어 응집도를 높였습니다.
+- **역할 분리 명확**: 요청/응답/검색/수정 등 역할별 클래스를 분리하여 직관적인 구조를 유지합니다.
+- **클래스 네이밍 충돌 방지**: 전역적으로 `BookRequest`, `BookResponse` 등의 이름을 남발하지 않고 `BookDto.Request`, `BookDto.Response`처럼 도메인을 명시적으로 표현합니다.
+- **관리와 유지보수 용이**: 하나의 DTO 파일에서 관련 로직을 함께 확인할 수 있어 개발 및 수정이 용이합니다.
+- **코드 구조 단순화**: dto 패키지 내에 수십 개의 파일이 생기는 것을 방지하고 깔끔한 프로젝트 구조를 유지할 수 있습니다.
+
+### 📘 예시: `BookDto`
+
+```java
+public class BookDto {
+
+  @Data
+  public static class Request {
+    private String title;
+    private String author;
+    private BigDecimal price;
+    private Long categoryId;
+  }
+
+  @Data
+  public static class Response {
+    private Long id;
+    private String title;
+    private String author;
+    private BigDecimal price;
+    private String categoryName;
+  }
+}
+```
+
 ## 🧪 실행 방법 (로컬)
 
 1. **Docker로 MySQL 실행**
